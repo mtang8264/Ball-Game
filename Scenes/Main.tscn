@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bi8m2yoxmd7e3"]
+
+[ext_resource type="Script" uid="uid://cajwfbn7avm6y" path="res://Scripts/BallController.gd" id="1_idj7w"]
+[ext_resource type="Texture2D" uid="uid://dsie66gyflame" path="res://Sprites/spr_ball.png" id="1_r150o"]
+[ext_resource type="Texture2D" uid="uid://bmexub8gc4i3p" path="res://Sprites/spr_magnet.png" id="3_kln2b"]
+[ext_resource type="Script" uid="uid://do6vofphwvj5j" path="res://Scripts/MagnetController.gd" id="3_rgh2o"]
+[ext_resource type="FontFile" uid="uid://cidtoum2rddea" path="res://Fonts/Minecraft.ttf" id="5_pbw6q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r150o"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
+size = Vector2(500, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_idj7w"]
+size = Vector2(20, 300)
+
+[sub_resource type="LabelSettings" id="LabelSettings_v1gob"]
+line_spacing = 0.0
+font = ExtResource("5_pbw6q")
+font_size = 32
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[node name="Node2D" type="Node2D" unique_id=600550100]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=151066170]
+offset = Vector2(240, 135)
+zoom = Vector2(4, 4)
+
+[node name="Ball" type="RigidBody2D" parent="." unique_id=1295498782]
+position = Vector2(240, 135)
+gravity_scale = 0.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("1_idj7w")
+velocity_baseline = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=10284545]
+texture = ExtResource("1_r150o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1958206532]
+shape = SubResource("CircleShape2D_r150o")
+
+[node name="Walls" type="Node2D" parent="." unique_id=1492084777]
+
+[node name="Top" type="StaticBody2D" parent="Walls" unique_id=248444422]
+position = Vector2(240, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top" unique_id=2082262199]
+position = Vector2(0, -135)
+shape = SubResource("RectangleShape2D_r150o")
+
+[node name="Left" type="StaticBody2D" parent="Walls" unique_id=1130349609]
+position = Vector2(240, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left" unique_id=980905324]
+position = Vector2(-240, 0)
+shape = SubResource("RectangleShape2D_idj7w")
+
+[node name="Right" type="StaticBody2D" parent="Walls" unique_id=1060307973]
+position = Vector2(240, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right" unique_id=1790749977]
+position = Vector2(240, 0)
+shape = SubResource("RectangleShape2D_idj7w")
+
+[node name="Bottom" type="StaticBody2D" parent="Walls" unique_id=1695841455]
+position = Vector2(240, 135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom" unique_id=1616361864]
+position = Vector2(0, 135)
+shape = SubResource("RectangleShape2D_r150o")
+
+[node name="Magnet" type="Node2D" parent="." unique_id=1907698210]
+position = Vector2(40, 40)
+script = ExtResource("3_rgh2o")
+
+[node name="Sprite2D" type="Sprite2D" parent="Magnet" unique_id=494193327]
+texture = ExtResource("3_kln2b")
+
+[node name="Label" type="Label" parent="Magnet" unique_id=1763644920]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 56.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+text = "O"
+label_settings = SubResource("LabelSettings_v1gob")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]
+[connection signal="pull" from="Magnet" to="Ball" method="_on_magnet_pull"]
