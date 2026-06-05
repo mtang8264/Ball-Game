@@ -10,6 +10,12 @@ var flip_flag_vertical := false
 
 var magnet_pull_flag = false
 
+@export_category("Draw Values")
+@export var draw_vertices : int = 4
+@export var draw_radius : float = 20.0
+
+var ball_coords : PackedVector2Array = []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Pick a random angle for the ball to start in
@@ -17,6 +23,11 @@ func _ready() -> void:
 	
 	# Make the ball move at the given velocity
 	linear_velocity = direction * velocity_baseline
+	
+	for i in range(0, draw_vertices):
+		var v2 = Vector2.from_angle(2.0 * PI/draw_vertices * i).normalized()
+		var point = v2 * draw_radius
+		ball_coords.append(point)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -43,6 +54,11 @@ func _physics_process(delta: float) -> void:
 		
 		# Reset the balls angular velocity
 		linear_velocity = direction * velocity_baseline
+
+func _draw() -> void:
+	var c : Color = Color.WHITE
+	draw_polygon(ball_coords, [c])
+	pass
 
 ## Register wall bounces.
 func _on_body_entered(body: Node) -> void:

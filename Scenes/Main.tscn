@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://bi8m2yoxmd7e3"]
 
 [ext_resource type="Script" uid="uid://cajwfbn7avm6y" path="res://Scripts/BallController.gd" id="1_idj7w"]
-[ext_resource type="Texture2D" uid="uid://dsie66gyflame" path="res://Sprites/spr_ball.png" id="1_r150o"]
 [ext_resource type="Texture2D" uid="uid://bmexub8gc4i3p" path="res://Sprites/spr_magnet.png" id="3_kln2b"]
 [ext_resource type="Script" uid="uid://do6vofphwvj5j" path="res://Scripts/MagnetController.gd" id="3_rgh2o"]
 [ext_resource type="FontFile" uid="uid://cidtoum2rddea" path="res://Fonts/Minecraft.ttf" id="5_pbw6q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r150o"]
-radius = 8.0
+radius = 20.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(1300, 20)
@@ -35,9 +34,7 @@ contact_monitor = true
 max_contacts_reported = 8
 script = ExtResource("1_idj7w")
 velocity_baseline = 250.0
-
-[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=10284545]
-texture = ExtResource("1_r150o")
+draw_vertices = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1958206532]
 shape = SubResource("CircleShape2D_r150o")
@@ -70,7 +67,6 @@ position = Vector2(0, 360)
 shape = SubResource("RectangleShape2D_r150o")
 
 [node name="Magnet" type="Node2D" parent="." unique_id=1907698210]
-visible = false
 position = Vector2(40, 40)
 script = ExtResource("3_rgh2o")
 
