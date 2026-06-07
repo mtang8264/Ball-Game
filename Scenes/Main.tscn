@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://bi8m2yoxmd7e3"]
 
 [ext_resource type="Script" uid="uid://cajwfbn7avm6y" path="res://Scripts/BallController.gd" id="1_idj7w"]
+[ext_resource type="Script" uid="uid://f8tkqb1swpfu" path="res://Scripts/WallController.gd" id="2_pbw6q"]
 [ext_resource type="Texture2D" uid="uid://bmexub8gc4i3p" path="res://Sprites/spr_magnet.png" id="3_kln2b"]
 [ext_resource type="Script" uid="uid://do6vofphwvj5j" path="res://Scripts/MagnetController.gd" id="3_rgh2o"]
 [ext_resource type="FontFile" uid="uid://cidtoum2rddea" path="res://Fonts/Minecraft.ttf" id="5_pbw6q"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_r150o"]
-radius = 20.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
-size = Vector2(1300, 20)
+size = Vector2(1300, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_idj7w"]
-size = Vector2(20, 740)
+size = Vector2(40, 740)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r150o"]
+radius = 20.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_v1gob"]
 line_spacing = 0.0
@@ -26,21 +27,14 @@ shadow_size = 0
 [node name="Camera2D" type="Camera2D" parent="." unique_id=151066170]
 offset = Vector2(640, 360)
 
-[node name="Ball" type="RigidBody2D" parent="." unique_id=1295498782]
-position = Vector2(640, 360)
-gravity_scale = 0.0
-lock_rotation = true
-contact_monitor = true
-max_contacts_reported = 8
-script = ExtResource("1_idj7w")
-velocity_baseline = 250.0
-draw_vertices = 16
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1958206532]
-shape = SubResource("CircleShape2D_r150o")
-
 [node name="Walls" type="Node2D" parent="." unique_id=1492084777]
 position = Vector2(640, 360)
+script = ExtResource("2_pbw6q")
+top_wall_thickness = 20.0
+bottom_wall_thickness = 20.0
+left_wall_thickness = 20.0
+right_wall_thickness = 20.0
+wall_outline_thickness = 4.0
 
 [node name="Top" type="StaticBody2D" parent="Walls" unique_id=248444422]
 position = Vector2(0, -360)
@@ -66,8 +60,22 @@ position = Vector2(0, 360)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom" unique_id=1616361864]
 shape = SubResource("RectangleShape2D_r150o")
 
+[node name="Ball" type="RigidBody2D" parent="." unique_id=1295498782]
+position = Vector2(640, 360)
+gravity_scale = 0.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("1_idj7w")
+velocity_baseline = 250.0
+draw_vertices = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1958206532]
+shape = SubResource("CircleShape2D_r150o")
+
 [node name="Magnet" type="Node2D" parent="." unique_id=1907698210]
 position = Vector2(40, 40)
+scale = Vector2(3, 3)
 script = ExtResource("3_rgh2o")
 
 [node name="Sprite2D" type="Sprite2D" parent="Magnet" unique_id=494193327]
