@@ -52,8 +52,9 @@ func _physics_process(delta: float) -> void:
 		var bounce_wiggle = randf_range(-1 * bounce_wiggle_limit_degrees, bounce_wiggle_limit_degrees)
 		direction = direction.rotated(deg_to_rad(bounce_wiggle))
 		
-		# Reset the balls angular velocity
+		# Reset the balls linear velocity
 		linear_velocity = direction * velocity_baseline
+	linear_velocity = direction * velocity_baseline
 
 func _draw() -> void:
 	var c : Color = Color.WHITE
