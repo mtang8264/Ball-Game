@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var c : Color = Color.DARK_GREEN
-	var b : Color = Color.BLACK
+	var b = Game_Manager.color_background
 	draw_polygon(walls_shape_outer, [c])
 	draw_polygon(walls_shape_inner, [b])
 	pass
