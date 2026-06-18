@@ -70,7 +70,9 @@ contact_monitor = true
 max_contacts_reported = 8
 script = ExtResource("1_idj7w")
 velocity_baseline = 250.0
-draw_vertices = 16
+draw_color = Color(7.70092e-07, 0.82405454, 0.88898253, 1)
+draw_vertices = 40
+outline_thickness = 4.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1958206532]
 shape = SubResource("CircleShape2D_r150o")

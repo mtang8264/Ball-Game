@@ -11,12 +11,13 @@ var flip_flag_vertical := false
 var magnet_pull_flag = false
 
 @export_category("Draw Values")
+@export var draw_color : Color = Color.WHITE
 @export var draw_vertices : int = 4
 @export var draw_radius : float = 20.0
 @export var outline_thickness : float = 2.0
 
-var ball_coords : PackedVector2Array = []
-var ball_interior_coords : PackedVector2Array = []
+#var ball_coords : PackedVector2Array = []
+#var ball_interior_coords : PackedVector2Array = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,12 +27,7 @@ func _ready() -> void:
 	# Make the ball move at the given velocity
 	linear_velocity = direction * velocity_baseline
 	
-	for i in range(0, draw_vertices):
-		var v2 = Vector2.from_angle(2.0 * PI/draw_vertices * i).normalized()
-		var point = v2 * draw_radius
-		ball_coords.append(point)
-		var point_interior = v2 * (draw_radius - outline_thickness)
-		ball_interior_coords.append(point_interior)
+	# ball_coords = ShapeGenerator.get_circle(draw_radius, draw_vertices, outline_thickness)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -61,10 +57,7 @@ func _physics_process(delta: float) -> void:
 	linear_velocity = direction * velocity_baseline
 
 func _draw() -> void:
-	var c : Color = Color.WHITE
-	draw_polygon(ball_coords, [c])
-	draw_polygon(ball_interior_coords, [Game_Manager.color_background])
-	pass
+	draw_circle(Vector2.ZERO, draw_radius-outline_thickness/2, draw_color, false, outline_thickness)
 
 ## Register wall bounces.
 func _on_body_entered(body: Node) -> void:
